@@ -252,8 +252,8 @@ it's given. This chip sits *alongside* the same Diet Tag system this section
 describes: a smoothie can also carry `Contains Nuts` (currently the only tag
 that applies there), abbreviated `N` and explained in the same footer glossary
 as Screens 1–2. Benefit chip and diet tag render together in
-`.smoothie-meta-row`, on their own row beneath the item name. Coffee cards use
-neither.
+`.smoothie-meta-row`, on their own row beneath the item name. The Coffee & Tea
+list has no benefit chip; its rows can render a Diet Tag but none carries one.
 
 ---
 
@@ -579,7 +579,7 @@ Use these words in conversation, in commits, and in class names on any new scree
 | **Section Header** | The row holding a Section Title (and, on Screen 3's smoothie row, an inline note) | `.section-header` in `core.css`. `--<slug>` modifier classes exist on the markup (`--bowls`, `--toasts`, `--wraps`, `--smoothies`, `--coffee`) for section-specific spacing — `--coffee` adds top margin — but carry no colour; the underline is uniform, see below |
 | **Section Title** | The on-screen heading for a Section | `.section-title` in `core.css`. `.section-title--lg` is Power Bowls' variant, since it's the one section that fills Screen 1's entire grid panel rather than stacking with others |
 | **Item Name** | The dish/drink name | `.tile-name`, `.panini-item-name`, `.toast-name`, `.wrap-name`, `.dessert-name`, `.smoothie-name`, `.coffee-name` |
-| **Item Desc** | The description under the name — clamped to 2 lines on most boards, 3 on Screen 1 (its descriptions run longer; see the bowl tile's `-webkit-line-clamp`) | `.tile-desc`, `.panini-item-desc`, `.toast-desc`, `.wrap-desc`, `.dessert-desc`, `.smoothie-desc`, `.coffee-desc` |
+| **Item Desc** | The description under the name — clamped to 2 lines on most boards, 3 on Screen 1 (its descriptions run longer; see the bowl tile's `-webkit-line-clamp`) | `.tile-desc`, `.panini-item-desc`, `.toast-desc`, `.wrap-desc`, `.dessert-desc`, `.smoothie-desc` |
 | **Item Price** | The price | `.tile-price`, `.panini-item-price`, `.toast-price`, `.wrap-price`, `.smoothie-price`, `.coffee-price` |
 | **Macro Chip** | kcal / protein / fibre readouts (Screen 3 dropped its earlier sugar column in favour of fibre, matching the others) | `.tile-macro` (small), `.macro-chip` (large, hero) |
 | **Diet Tag** | GF / PRO / FIB / N / LS — the abbreviated dietary pills. `V` (Vegan) and `LC` (Low Calorie) were retired when the menu moved away from an all-vegan lineup | `tags` column, `.tile-tag`, `TAG_ABBREV` in `core.js` |
@@ -675,7 +675,7 @@ element using a literal size.
 
 ### Fixed heights must derive from their token
 
-`.smoothie-desc` and `.coffee-desc` carry fixed `height` values, derived from
+`.smoothie-desc` carries a fixed `height` value, derived from
 `var(--fs-item-desc)` rather than a hardcoded number:
 
 ```css

@@ -1,12 +1,13 @@
 {
   "sections": {
     "smoothie": { "heading": "Functional Smoothies", "note": "(Sweetened with monk fruit and banana)" },
-    "coffee": { "heading": "Coffee" }
+    "coffee": { "heading": "Coffee & Tea" }
   },
   "upsellHeading": "Make it a meal",
   "upsell": [
     "Add coffee to your meal | +₹200",
-    "Add a functional smoothie to your meal | +₹250"
+    "Add a functional smoothie to your meal | +₹250",
+    "Oat milk swap | +₹60"
   ],
   "offersPanel": {
     "title": "Fuel your body",

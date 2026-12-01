@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   SCREEN 3 — Beverages (Functional Smoothies + Coffee Menu).
+   SCREEN 3 — Beverages (Functional Smoothies + Coffee & Tea).
    Loads after core.js (scaling, CSV parsing, fetch+cache, fullscreen,
    tag abbreviations all live there). Smoothies can carry Diet Tags
    (currently just Contains Nuts) — rendered via the same tagsHTML()
@@ -45,7 +45,8 @@ function csvRowToItem(row) {
     fibre:       row.fibre ? Number(row.fibre) : null,
     tags:        row.tags ? row.tags.split(',').map(t => t.trim()).filter(Boolean) : [],
     badge:       row.badge || '',
-    image:       row.image || ''
+    image:       row.image || '',
+    variation:   row.variation || ''
   };
 }
 
@@ -137,27 +138,26 @@ function smoothieCardHTML(item) {
     </div>`;
 }
 
-/* ── Coffee card ──────────────────────────────────────────────── */
-function coffeeCardHTML(item) {
-  const hasBadge = item.badge && item.badge.trim();
-
+/* ── Coffee & Tea row ────────────────────────────────────────────
+   A text row, not a photo card: the section grew from 4 drinks to 13
+   (Dec 2026 menu), which can't fit as photo cards in the 720px column,
+   and only 4 of the 13 have photos. Name, the optional `variation`
+   text from the Sheet (e.g. "Hot / Iced", rendered verbatim), a dotted
+   leader, the price; kcal on the line below. Description, badge,
+   protein and fibre are deliberately not shown for coffee — the owner
+   chose names + prices only. Diet Tags still render if a row ever has
+   one (none do today). */
+function coffeeItemHTML(item) {
   return `
-    <div class="coffee-card">
-      ${hasBadge ? `<div class="tile-badge ${badgeClassFor(item.badge)}">${item.badge}</div>` : ''}
-      <div class="coffee-photo">
-        <img src="${screen3ImageSrc(item.image)}" alt="${item.name}"
-             onerror="this.closest('.coffee-photo').classList.add('photo-error');this.remove()">
-      </div>
-      <div class="coffee-name-row">
+    <div class="coffee-item">
+      <div class="coffee-item-top">
         <span class="coffee-name">${item.name}</span>
+        ${item.variation ? `<span class="coffee-variation">${item.variation}</span>` : ''}
+        ${tagsHTML(item.tags)}
+        <span class="coffee-leader"></span>
         <span class="coffee-price"><span class="tile-rupee">₹</span>${item.price}</span>
       </div>
-      <div class="coffee-desc">${item.description}</div>
-      <div class="tile-macros">
-        <span class="tile-macro">${item.kcal} kcal</span>
-        ${item.protein != null ? `<span class="tile-macro">${item.protein}g protein</span>` : ''}
-        ${item.fibre   != null ? `<span class="tile-macro">${item.fibre}g fibre</span>` : ''}
-      </div>
+      ${item.kcal != null ? `<div class="coffee-kcal">${item.kcal} kcal</div>` : ''}
     </div>`;
 }
 
@@ -243,7 +243,7 @@ function render(data) {
   document.getElementById('smoothieRow').innerHTML = smoothies.map(smoothieCardHTML).join('');
 
   document.getElementById('coffeeHeading').textContent = config.sections.coffee.heading;
-  document.getElementById('coffeeRow').innerHTML = coffees.map(coffeeCardHTML).join('');
+  document.getElementById('coffeeRow').innerHTML = coffees.map(coffeeItemHTML).join('');
 
   renderPipeUpsell(config.upsell, config.upsellHeading);
 
