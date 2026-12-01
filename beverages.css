@@ -9,8 +9,8 @@
    satisfied here; see §2 for the tradeoff. The board's only dark mass
    is now the shared upsell rail + footer at the bottom. Two columns
    sit side by side in .main-content: a 3x2 smoothie grid (60% width)
-   and a 2x2 coffee grid (40%), added when the menu grew from 5 to 6
-   smoothies (was a 5-up + 4-up stacked pair).
+   and a Coffee & Tea text list (40%). The coffee side was a 2x2 photo
+   grid until the Dec 2026 menu grew it from 4 drinks to 13.
 ══════════════════════════════════════════════════════════════════ */
 
 /* ═══════════════════════════════════════════════════════════════
@@ -83,21 +83,81 @@
   flex: 1;
   min-height: 0;
 }
-.coffee-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: repeat(2, 1fr);
-  grid-gap: 16px;
-  gap: 16px;
+/* Coffee & Tea — one white card holding a text list, not a photo
+   grid. The section grew from 4 drinks to 13 (Dec 2026 menu): 13
+   photo cards can't fit the 720px column, and only 4 of the 13 drinks
+   have photos. Chosen from three rendered mockups (two grouped
+   sub-columns / one column with descriptions / names + prices only):
+   the owner picked names + prices, with kcal under each name.
+   Same background, radius and shadow as .smoothie-card so the two
+   columns still read as one board. Rows share the height evenly
+   (flex: 1) — 63px each with 13 rows. */
+.coffee-list {
   flex: 1;
   min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(40,63,40,0.06), 0 1px 3px rgba(40,63,40,0.04);
+  padding: 18px 22px;
+  overflow: hidden;
+}
+.coffee-item {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.coffee-item-top {
+  display: flex;
+  align-items: baseline;
+}
+.coffee-item-top > * + * {
+  margin-left: 8px;   /* flex gap banned on Chrome 69 — DESIGN-PRINCIPLES §9 */
+}
+.coffee-item-top .tile-tag {
+  align-self: center;
+}
+/* "Hot / Iced" — plain text straight after the name, deliberately NOT
+   a pill: the owner rejected the badge version in the mockups. Text
+   comes verbatim from the Sheet's `variation` column. */
+.coffee-variation {
+  font-family: 'Inter', sans-serif;
+  font-size: var(--fs-item-desc);
+  font-weight: 400;
+  color: var(--sage);
+  white-space: nowrap;
+}
+/* Dotted leader between name and price. Two-class selector so its
+   12px left margin beats .coffee-item-top > * + * above. */
+.coffee-item-top .coffee-leader {
+  flex: 1;
+  min-width: 20px;
+  border-bottom: 2px dotted rgba(88,120,88,0.35);
+  margin: 0 4px 0 12px;
+  align-self: center;
+  transform: translateY(6px);
+}
+/* .coffee-price keeps its shared rule with .smoothie-price (below);
+   this only adds breathing room after the dots. */
+.coffee-item-top .coffee-price {
+  padding-left: 10px;
+}
+.coffee-kcal {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: var(--sage);
+  line-height: 1.2;
+  margin-top: 1px;
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   CARD CHROME — shared shape between smoothie and coffee cards
+   CARD CHROME — smoothie cards. .coffee-list (above) copies the same
+   background, radius and shadow so both columns read as one board.
 ══════════════════════════════════════════════════════════════════ */
-.smoothie-card,
-.coffee-card {
+.smoothie-card {
   background: var(--card);
   border-radius: 14px;
   box-shadow: 0 2px 10px rgba(40,63,40,0.06), 0 1px 3px rgba(40,63,40,0.04);
@@ -109,7 +169,7 @@
   /* Grid items get an implicit min-height:auto, which blocks the row from
      stretching the card down to the grid's track height — the card keeps
      its content height and overflows instead of shrinking. Required for
-     .smoothie-photo / .coffee-photo's flex:1 below to actually work. */
+     .smoothie-photo's flex:1 below to actually work. */
   min-height: 0;
 }
 
@@ -165,8 +225,7 @@
    that are genuinely different — the benefit/tag meta row (smoothie
    only) and macro-chip centering (coffee only) — stay split.
 ══════════════════════════════════════════════════════════════════ */
-.smoothie-photo,
-.coffee-photo {
+.smoothie-photo {
   flex: 1;
   min-height: 0;
   margin-bottom: 10px;
@@ -174,29 +233,25 @@
   align-items: center;
   justify-content: center;
 }
-.smoothie-photo img,
-.coffee-photo img {
+.smoothie-photo img {
   height: 100%;
   width: auto;
   max-width: 100%;
   object-fit: contain;
   display: block;
 }
-.smoothie-photo.photo-error,
-.coffee-photo.photo-error {
+.smoothie-photo.photo-error {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.smoothie-name-row,
-.coffee-name-row {
+.smoothie-name-row {
   display: flex;
   align-items: baseline;
   margin-bottom: 6px;
 }
-.smoothie-name-row > * + *,
-.coffee-name-row > * + * {
+.smoothie-name-row > * + * {
   margin-left: 8px;
 }
 .smoothie-name,
@@ -231,8 +286,7 @@
   margin-left: 6px;   /* flex gap banned on Chrome 69 — DESIGN-PRINCIPLES §9 */
 }
 
-.smoothie-desc,
-.coffee-desc {
+.smoothie-desc {
   font-size: var(--fs-item-desc);
   color: var(--c-item-desc);
   line-height: 1.3;
@@ -242,16 +296,6 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
-}
-
-/* Coffee cards have no .smoothie-meta-row, so their flex:1 photo would
-   absorb that row's height (content + its 6px margin, ~30px total)
-   and render taller than a smoothie's photo. Reserving the same
-   amount here keeps all 10 photos the same size — verified by
-   measurement, not by eye. If .smoothie-meta-row's height ever
-   changes, this must change with it. */
-.coffee-photo {
-  margin-bottom: 40px;
 }
 
 /* ═══════════════════════════════════════════════════════════════

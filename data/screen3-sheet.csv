@@ -1,11 +1,20 @@
-id,section,name,description,benefit,price,kcal,protein,fibre,tags,badge,image
-1,smoothie,Blue Mind,"Strawberry, blue spirulina, banana, Greek yoghurt, coconut milk",Antioxidant,299,155,3,3,,,blue-mind
-2,smoothie,Going Nuts,"Peanut butter, ashwagandha, cocoa, banana, oat milk, sea salt",Low Cortisol,299,235,5,5,Contains Nuts,,going-nuts
-3,smoothie,Avo Clarity,"Avocado, shatavari, banana, oat milk, granola, chia seeds",Gut Health,299,400,5,10,Contains Nuts,,avo-clarity
-4,smoothie,Purple Pulse,"Blueberry, brahmi, banana, coconut milk, Greek yoghurt",Focus,299,175,3,3,,,purple-pulse
-5,smoothie,Cocoa Core,"Chocolate, cocoa, mulethi, banana, oat milk, almond flakes",Balance,299,470,8,10,Contains Nuts,,cocoa-core
-6,smoothie,Berry Bloom,"Mixed berries, blue spirulina, banana, coconut milk",Antioxidant,299,170,3,4,,,berry-bloom
-7,coffee,Spanish Ice Latte,"Espresso cut with sweet condensed milk, 300 ml serving",,250,165,,,,,spanish-ice-latte
-8,coffee,Vietnamese Cold Brew,"Vietnamese-style cold brew coffee, 300 ml serving",,250,145,,,,,vietnamese-cold-brew
-9,coffee,Iced Cold Brew,"Iced cold brew coffee, 300 ml serving",,250,5,,,,,cold-brew
-10,coffee,Iced Latte,"Iced latte made with oat milk, 300 ml serving",,250,85,,,,,iced-latte
+id,section,name,description,benefit,price,kcal,protein,fibre,tags,badge,image,variation
+1,smoothie,Blue Mind,"Strawberry, blue spirulina, banana, Greek yoghurt, coconut milk",Antioxidant,299,155,3,3,,,blue-mind,
+2,smoothie,Going Nuts,"Peanut butter, ashwagandha, cocoa, banana, oat milk, sea salt",Low Cortisol,299,235,9,5,Contains Nuts,,going-nuts,
+3,smoothie,Avo Clarity,"Avocado, shatavari, banana, oat milk, granola, chia seeds",Gut Health,299,400,5,10,Contains Nuts,,avo-clarity,
+4,smoothie,Purple Pulse,"Blueberry, brahmi, banana, coconut milk, Greek yoghurt",Focus,299,175,3,3,,,purple-pulse,
+5,smoothie,Cocoa Core,"Chocolate, cocoa, mulethi, banana, oat milk, almond flakes",Balance,299,470,8,10,Contains Nuts,,cocoa-core,
+6,smoothie,Berry Bloom,"Mixed berries, blue spirulina, banana, coconut milk",Antioxidant,299,170,3,4,,,berry-bloom,
+7,coffee,Espresso,"A short, concentrated shot, hot or over ice",,199,3,,,,,,Hot / Iced
+8,coffee,Americano,Espresso with hot or cold water,,199,5,,,,,,Hot / Iced
+9,coffee,Cortado,Espresso with equal steamed milk,,250,40,,,,,,
+10,coffee,Cappuccino,"Espresso, milk and thick foam",,250,85,,,,,,Hot / Iced
+11,coffee,Latte,"Espresso and milk, light foam",,250,110,,,,,,Hot / Iced
+12,coffee,Spanish Latte,Espresso with condensed milk,,250,170,,,,,,Hot / Iced
+13,coffee,Café Mocha,"Espresso, chocolate and milk",,250,210,,,,,,Hot / Iced
+14,coffee,Cold Brew,Slow-steeped cold brew over ice,,250,5,,,,,,
+15,coffee,Vietnamese Cold Brew,Cold brew with condensed milk,,250,145,,,,,,
+16,coffee,Hot Cocoa Core,"Dark chocolate and cocoa whisked into steamed milk, topped with almond flakes",,250,235,,,,,,
+17,coffee,Chamomile Tea,"Caffeine-free, soft and floral",,199,0,,,,,,
+18,coffee,Green Tea,"Light, grassy green tea",,199,2,,,,,,
+19,coffee,Blue Pea Flower Tea,Caffeine-free butterfly pea tea,,199,0,,,,,,

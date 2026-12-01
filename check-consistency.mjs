@@ -47,7 +47,6 @@ const CANONICAL = {
     ['wraps.css',     'wrap-desc'],
     ['wraps.css',     'dessert-desc'],
     ['beverages.css', 'smoothie-desc'],
-    ['beverages.css', 'coffee-desc'],
   ],
   'Item Price': [
     ['bowls.css',     'tile-price'],
