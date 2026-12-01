@@ -30,7 +30,11 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 96px 0 28px 0;
+  /* 44px, not the old 96px: the range pill now occupies that space.
+     Reclaiming it keeps the photo large — see this plan's section 5 for the
+     measured height budget. The offers slide inherits this and, being
+     justify-content:center, therefore sits 26px higher than before. */
+  padding: 44px 0 28px 0;
   opacity: 0;
   transition: opacity 0.9s ease-in-out;
   pointer-events: none;
@@ -51,6 +55,124 @@
   margin-bottom: 12px;
   padding-left: 61px;
   padding-right: 44px;
+}
+
+/* ─── Range pill ─────────────────────────────────────────────────
+   "New Hot Range" / "New Gourmet Range", from the Sheet's range_tag
+   column. An outlined pill, not a bare caption: the owner asked for a
+   "tag", and a tracked caption reads as an eyebrow here (cf.
+   .offers-slide-eyebrow). --gold, never --gold-deep: this is a dark
+   ground, where --gold holds 12.97:1 and --gold-deep would muddy.
+
+   The pill hugs its text because .hero-slide is align-items:flex-start —
+   the display:inline-block below is blockified to `block` by flex and is
+   belt-and-braces only, for if this is ever reused outside the slide.
+
+   margin-left:61px (not padding-left) deliberately puts the pill's BORDER
+   edge on the same x as the name's text below it — measured 61px for both.
+   The pill's own text therefore sits at 80.6px. Do not "fix" this to align
+   the texts. */
+.hero-range-tag {
+  display: inline-block;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  padding: 5px 18px;
+  margin-left: 61px;
+  /* Bounds the pill to the same 420px measure every other row uses. Without
+     it a long range_tag runs to the panel's right edge (measured: "New Plant
+     Forward Range" = 464px wide, right edge at 525px) and wraps to two lines,
+     costing ~28px of photo — enough to break the 300px floor. With it, a
+     too-long tag wraps inside the measure instead. Hence the ~18 character
+     guidance in CLAUDE.md. */
+  margin-right: 44px;
+  margin-bottom: 18px;
+}
+
+/* Name and price share a line so the price costs no vertical height —
+   measured: with align-items:baseline the row's height equals the name's. */
+.hero-name-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  /* Takes over the 12px that .hero-name's own margin-bottom provided —
+     that margin is zeroed inside this row just below, so without this the
+     description would butt straight against the name. */
+  margin-bottom: 12px;
+  padding-left: 61px;
+  padding-right: 44px;
+}
+.hero-name-row .hero-name {
+  padding-left: 0;
+  padding-right: 0;
+  margin-bottom: 0;
+  flex: 1;
+  min-width: 0;
+}
+/* Restores the pre-change 96px top offset on a slide with NO range pill.
+   Decision 6 reclaimed that 52px *for the pill*, so without one the panel
+   reads top-cropped — the name sitting 44px from the panel's edge. Never
+   matches once the Sheet is imported (all three panel rows carry a
+   range_tag). It does match in the window between the deploy and the
+   import, and permanently for any bowl whose range_tag the owner later
+   clears, which Decision 3 allows. Measured cost when it applies:
+   worst-case photo 316.6px, still clear of the 300px floor.
+   :first-child is Chrome 69-safe. */
+.hero-name-row:first-child {
+  margin-top: 52px;
+}
+/* 44px literal, deliberate: this is NOT an Item Price in DESIGN-PRINCIPLES
+   §12's sense (that group is the grid/list prices, all pointed at
+   --fs-item-price). It is the hero's own display price, sized against
+   .hero-name's 58px — the same non-canonical standing as the offers
+   slide's typography. check-consistency.mjs does not and should not
+   track it. flex-shrink:0 means the NAME gives way, not the price:
+   the name's measure is ~299px, not the row's 420px. */
+.hero-price {
+  font-size: 44px;
+  font-weight: 600;
+  color: #FFFFFF;
+  flex-shrink: 0;
+  margin-left: 20px;
+  line-height: 1.16;
+}
+.hero-rupee {
+  font-size: 26px;
+  font-weight: 500;
+  vertical-align: super;
+  margin-right: 1px;
+}
+
+/* Diet Tags on the dark panel. The shared .tile-tag is forest-on-cream,
+   designed for grid tiles and near-invisible here — the colours below are
+   byte-identical to wraps.css's dark-panel tag override so the same pill on
+   the same dark ground reads the same on both boards. Scaled up from the
+   grid's 12px because these bowls are not in the grid: this is the ONLY
+   place their Contains Nuts allergen appears, and 12px would be the
+   smallest type on the panel. display:flex + adjacent-sibling margin, NOT
+   flex gap (banned on Chrome 69 — DESIGN-PRINCIPLES §9); without flex the
+   two pills on the Teriyaki slide sit 0px apart and their borders merge. */
+.hero-tags {
+  display: flex;
+  margin-bottom: 16px;
+  padding-left: 61px;
+  padding-right: 44px;
+}
+.hero-tags > * + * {
+  margin-left: 8px;
+}
+.hero-tags .tile-tag {
+  font-size: 18px;
+  padding: 3px 11px;
+  border-radius: 9px;
+  color: var(--gold);
+  background: rgba(254,250,103,0.12);
+  border-color: rgba(254,250,103,0.55);
 }
 
 /* Bowl description */
@@ -130,7 +252,7 @@
 /* ═══════════════════════════════════════════════════════════════
    OFFERS SLIDE — a peer of the bowl slides, not an overlay.
 
-   Inherits .hero-slide's absolute positioning, 96/28 padding and the
+   Inherits .hero-slide's absolute positioning, 44/28 padding and the
    0.9s cross-fade; only the inner layout is new. See
    SCREEN1-OFFERS-SLIDE-PLAN.md S1.
 

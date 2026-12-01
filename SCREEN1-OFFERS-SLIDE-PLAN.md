@@ -1,5 +1,12 @@
 # Screen 1 — Offers Slide — Execution Plan
 
+> **Revision 2 — superseded by SCREEN1-NEW-RANGE-PANEL (Dec 2026).** The add-on
+> slide now appears **once** per cycle, closing it; S2/S3's midpoint rule is
+> gone. Dwells are **inverted to 15s per bowl / 10s for the add-on slide** on the
+> owner's instruction — which reverses S4's own "the slide carries more to read
+> than a bowl name" rationale, accepted because at three bowls a bowl now comes
+> round every 55s. The body below is left as originally written.
+
 **Branch:** `screen1-offers-slide` (off `main` @ `e5aec3a`)
 **Status:** plan only — no code changed yet.
 **Precedent:** `SCREEN3-OFFERS-PANEL-PLAN.md` (Revisions 1–3). Read its §3 and R2
