@@ -177,14 +177,15 @@ The hero sells one item at a time. It is **not** a summary of the grid.
   frame, no circle, no card.
 - **No badge. No price.** Both already appear in the grid tile — repeating them
   is noise. (This was a deliberate removal on Screen 1, not an oversight.)
-- **Rotate only "featured" items**, not everything. Screen 1 shows 7 of 9 in the
-  hero; the two weakest photos were dropped from rotation but stay in the grid.
+- **Rotate only "featured" items**, not everything. Screen 1 now shows 3 in the
+  hero (the NEW RANGE panel: Signature, Burmese Khao Suey, Teriyaki Tofu); the
+  other bowls stay in the grid only.
 - **10 seconds per slide.** 7s felt hurried, 15s felt stalled.
 - **Small gap between text block and photo.** Screen 1 shipped at ~9% of panel
   height. It was 34% before the fix and looked broken — a huge dead void with
   the bowl marooned at the bottom.
 
-**Update — the rotation now carries one non-item slide, twice per cycle.** "The
+**Update — the rotation now carries one non-item slide, once per cycle.** "The
 hero sells one item at a time" is still true of every bowl slide; the offers
 slide (Screen 1's version of Screen 3's offers panel — see
 `SCREEN1-OFFERS-SLIDE-PLAN.md`) is the deliberate exception. It is safe
@@ -193,8 +194,21 @@ right — covering the hero with the offers slide costs zero menu visibility,
 unlike Screen 2's panini panel (the only listing for paninis on that board),
 which is why this pattern was built for Screen 1 and not Screen 2. It reuses
 the hero's own slide mechanics (absolute positioning, the 0.9s cross-fade) at a
-longer 15s dwell against the bowls' 10s, inserted after the midpoint bowl and
-after the last one.
+10s dwell, closing the cycle once. (It originally ran 15s against the bowls' 10s,
+inserted after the midpoint bowl and after the last one; see the update below.)
+
+**Update — the hero is now the NEW RANGE panel, and it carries price and Diet
+Tags.** Burmese Khao Suey and Teriyaki Tofu are in **no grid tile** (the grid is
+full at 9 bowls + BYOB), so "No badge. No price" no longer holds for the hero:
+without a price on the panel their price would appear nowhere on the board, and
+`Contains Nuts` would appear nowhere either. This departure is kept for §3's
+reason, not its letter — the rule existed because both already appeared in the
+grid tile. Price shows on all three slides, Signature included, so the three
+slides share one shape. There is still no badge in the hero. The rotation is
+now Signature, Burmese, Teriyaki, then the add-on slide once; dwells are
+**15s per bowl, 10s for the add-on slide** (55s cycle). That supersedes "15s
+felt stalled" above: that was measured at seven bowls, where a bowl came round
+every 85s; at three, and with more to read per slide, 15s is justified.
 
 Screen 2's dessert panel does not change the point above about the panini
 panel: it covers the **toast column**, not the panini panel, so the paninis stay
@@ -606,7 +620,9 @@ There is no `.dessert-price`: the prices render as `.stat-value` inside
 `.offers-amount` / `.offers-what` / `.offers-price` / `.offers-chip` /
 `.offers-sweetener` / `.offers-credit` (Screen 3's `.offers-panel`) and
 `.offers-slide-title` / `.offers-slide-eyebrow` / `.offers-slide-amount` /
-`.offers-slide-note` / `.offers-slide-item` (Screen 1's `.offers-slide`)
+`.offers-slide-note` / `.offers-slide-item` (Screen 1's `.offers-slide`),
+plus Screen 1's hero `.hero-price` and `.hero-range-tag` (the NEW RANGE panel's
+display price and range pill, not Item Price / Badge)
 describe an *add-on promotion*, not a menu item — they are not Item
 Name/Desc/Price under extra sets of selectors, and `check-consistency.mjs`
 should not be made to treat them as such. They may use literal sizes scoped to

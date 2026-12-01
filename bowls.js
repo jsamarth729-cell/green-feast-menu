@@ -14,8 +14,14 @@ const BOWLS_SOURCE = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR0NTFd2KL
 const CONFIG_URL   = 'data/config.json';  // BYOB tile + upsell (edit here directly)
 
 const CACHE_KEY  = 'gf_bowls_v2';
-const SLIDE_MS       = 10000;   // bowl slide
-const OFFER_SLIDE_MS = 15000;   // offers slide — more to read than a bowl name
+/* 15s per bowl, 10s for add-ons. Inverted from the original 10/15 when the
+   panel went from 7 rotating bowls to 3: a bowl now comes round every 55s
+   instead of every 85s, and each slide carries more to read (range pill,
+   price, macros, Diet Tags). DESIGN-PRINCIPLES §3 records 15s as having
+   "felt stalled" — that measurement was taken at 7 bowls and no longer
+   applies. Cycle: 15 + 15 + 15 + 10 = 55s. */
+const SLIDE_MS       = 15000;   // bowl slide
+const OFFER_SLIDE_MS = 10000;   // add-on slide, once per cycle
 /* Fallbacks only. The live values come from data/config.json's promo block,
    so the dwells can be retuned without a ?v= bump or a TV refresh. These
    apply when the key is missing or not a number — a NaN would make
@@ -49,6 +55,13 @@ let promoShowing = false;
 function csvRowToBowl(row) {
   return {
     id:          Number(row.id),
+    /* 'hot' routes a bowl to the NEW RANGE panel and OUT of the grid — see
+       render(). Same column Screens 2 and 3 use to route their items. */
+    section:     (row.section || '').trim().toLowerCase(),
+    /* Free text shown as the panel's range pill ("New Hot Range"). Blank =
+       no pill. Kept as its own column, not derived from `section`, so the
+       owner can reword it or add a third range without a code change. */
+    rangeTag:    (row.range_tag || '').trim(),
     name:        row.name,
     description: row.description,
     price:       Number(row.price),
@@ -121,7 +134,11 @@ function heroSlideHTML(bowl) {
 
   return `
     <div class="hero-slide">
-      <div class="hero-name">${bowl.name}</div>
+      ${bowl.rangeTag ? `<div class="hero-range-tag">${bowl.rangeTag}</div>` : ''}
+      <div class="hero-name-row">
+        <div class="hero-name">${bowl.name}</div>
+        <div class="hero-price"><span class="hero-rupee">₹</span>${bowl.price}</div>
+      </div>
       <div class="hero-desc">${bowl.description}</div>
       <div class="hero-macros">
         <div class="macro-chip">
@@ -137,6 +154,7 @@ function heroSlideHTML(bowl) {
           <span class="macro-label">fibre</span>
         </div>
       </div>
+      ${bowl.tags && bowl.tags.length ? `<div class="hero-tags">${tagsHTML(bowl.tags)}</div>` : ''}
       <div class="hero-photo-wrap${hasBg ? ' has-bg' : ''}">
         <img src="${heroImageSrc(bowl)}" alt="${bowl.name}"
              onerror="this.closest('.hero-photo-wrap').classList.add('photo-error');this.remove()">
@@ -345,13 +363,10 @@ function startPromoRotation(cfg) {
 function render(data) {
   const featured = data.bowls.filter(b => b.featured);
 
-  /* Interleave the offers slide after the midpoint bowl and after the
-     last one. With 7 featured bowls that is "after the 3rd" and "after
-     the 7th" exactly; written as a rule so it still behaves if the
-     owner toggles `featured` in the Sheet. floor(n/2) can only equal n
-     when n is 0, so the two positions never collide.
-     See SCREEN1-OFFERS-SLIDE-PLAN.md S2/S3. */
-  const mid = Math.floor(featured.length / 2);
+  /* The add-on slide closes each cycle, once. It used to also appear at the
+     midpoint, which made sense at 7 featured bowls; with the panel down to 3
+     that would put add-ons on screen for a third of every cycle. Supersedes
+     SCREEN1-OFFERS-SLIDE-PLAN.md S2/S3. */
   const slidesHTML = [];
   const durations  = [];
 
@@ -359,9 +374,7 @@ function render(data) {
     slidesHTML.push(heroSlideHTML(bowl));
     durations.push(SLIDE_MS);
 
-    const isMid  = (i + 1) === mid;
-    const isLast = (i + 1) === featured.length;
-    if (data.offersSlide && (isMid || isLast)) {
+    if (data.offersSlide && (i + 1) === featured.length) {
       slidesHTML.push(offersSlideHTML(data.offersSlide));
       durations.push(OFFER_SLIDE_MS);
     }
@@ -379,8 +392,15 @@ function render(data) {
   goToSlide(0);
   startSlideshow();
 
+  /* Hot Range bowls appear in the NEW RANGE panel only. The grid is exactly
+     10 cells (2x5) and is already full with 9 bowls + BYOB, so a Hot Range
+     row must never take one — an 11th tile silently overflows the grid past
+     the upsell rail. Driven by the Sheet's `section` column so the owner can
+     move a bowl between panel and grid without a code change. */
+  const gridBowls = data.bowls.filter(function (b) { return b.section !== 'hot'; });
+
   document.getElementById('bowlGrid').innerHTML =
-    data.bowls.map(tileHTML).join('') + byobTileHTML(data.buildYourOwn);
+    gridBowls.map(tileHTML).join('') + byobTileHTML(data.buildYourOwn);
 
   renderPipeUpsell(data.upsell, data.upsellHeading);
 
