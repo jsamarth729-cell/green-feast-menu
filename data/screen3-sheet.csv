@@ -1,10 +1,10 @@
 id,section,name,description,benefit,price,kcal,protein,fibre,tags,badge,image,variation
-1,smoothie,Blue Mind,"Strawberry, blue spirulina, banana, Greek yoghurt, coconut milk",Antioxidant,299,155,3,3,,,blue-mind,
+1,smoothie,Blue Mind,"Strawberry, blue spirulina, banana, Greek yoghurt, coconut milk",Antioxidant,299,155,6,3,,,blue-mind,
 2,smoothie,Going Nuts,"Peanut butter, ashwagandha, cocoa, banana, oat milk, sea salt",Low Cortisol,299,235,9,5,Contains Nuts,,going-nuts,
 3,smoothie,Avo Clarity,"Avocado, shatavari, banana, oat milk, granola, chia seeds",Gut Health,299,400,5,10,Contains Nuts,,avo-clarity,
-4,smoothie,Purple Pulse,"Blueberry, brahmi, banana, coconut milk, Greek yoghurt",Focus,299,175,3,3,,,purple-pulse,
+4,smoothie,Purple Pulse,"Blueberry, brahmi, banana, coconut milk, Greek yoghurt",Focus,299,175,6,3,,,purple-pulse,
 5,smoothie,Cocoa Core,"Chocolate, cocoa, mulethi, banana, oat milk, almond flakes",Balance,299,470,8,10,Contains Nuts,,cocoa-core,
-6,smoothie,Berry Bloom,"Mixed berries, blue spirulina, banana, coconut milk",Antioxidant,299,170,3,4,,,berry-bloom,
+6,smoothie,Berry Bloom,"Mixed berries, blue spirulina, banana, coconut milk",Antioxidant,299,170,6,4,,,berry-bloom,
 7,coffee,Espresso,"A short, concentrated shot, hot or over ice",,199,3,,,,,,Hot / Iced
 8,coffee,Americano,Espresso with hot or cold water,,199,5,,,,,,Hot / Iced
 9,coffee,Cortado,Espresso with equal steamed milk,,250,40,,,,,,
