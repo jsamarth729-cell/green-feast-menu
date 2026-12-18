@@ -413,7 +413,7 @@
   flex-shrink: 0;
 }
 .wrap-row {
-  padding: 13px 0;
+  padding: 8px 0;
   border-bottom: 1px solid rgba(88,120,88,0.12);
 }
 .wrap-row:first-child {
@@ -435,6 +435,23 @@
   font-weight: 600;
   color: var(--forest);
   line-height: 1.2;
+}
+/* NEW (or any) badge on a wrap row: the panini panel's gold pill
+   inverted for the cream ground. Lives inside .wrap-name for the same
+   reason as .panini-item-badge: it stays after the last word if a
+   name wraps. */
+.wrap-item-badge {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: var(--hero-bg);
+  padding: 2px 7px;
+  border-radius: 6px;
 }
 .wrap-price {
   margin-left: auto;
@@ -461,35 +478,51 @@
 .wrap-stats {
   display: flex;
   flex-shrink: 0;
-  margin: 14px 0;
+  margin: 10px 0;
 }
 .wrap-stats > * + * {
   margin-left: 10px;
 }
+/* Smaller than the panini panel's chips on purpose: five wrap rows
+   need the room. */
 .wrap-stats .stat-chip {
   border-color: rgba(88,120,88,0.45);
   border-width: 2.5px;
+  padding: 6px 8px;
 }
 .wrap-stats .stat-value {
   color: var(--forest);
+  font-size: 17px;
 }
 .wrap-stats .stat-label {
   color: var(--sage);
+  font-size: 10px;
+  margin-top: 2px;
 }
 
+/* Shrink-to-fit: the photo takes whatever height the rows and chips
+   leave. A width:100%/height:auto image ignored that height and ran
+   into the upsell rail once the list grew to five wraps. Absolute
+   fill + object-fit:contain always fits the box. Four explicit offsets,
+   not the one-line shorthand (Chrome 69, DESIGN-PRINCIPLES §9). */
 .wrap-photo-wrap {
   flex: 1;
   min-width: 0;
   min-height: 0;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 }
 .wrap-photo-wrap img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   width: 100%;
-  max-width: 620px;
-  height: auto;
+  height: 100%;
   object-fit: contain;
   display: block;
   filter: drop-shadow(0 14px 30px rgba(40,63,40,0.22));

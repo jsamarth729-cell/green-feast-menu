@@ -142,10 +142,13 @@ function toastCardHTML(item) {
    are blank as a result. */
 function wrapRowHTML(item) {
   const tags = tagsHTML(item.tags);
+  const hasBadge = item.badge && item.badge.trim();
   return `
     <div class="wrap-row">
       <div class="wrap-row-top">
-        <span class="wrap-name">${item.name}</span>
+        <span class="wrap-name">${item.name}${hasBadge
+          ? `<span class="wrap-item-badge">${item.badge}</span>`
+          : ''}</span>
         ${tags ? `<div class="tile-tags">${tags}</div>` : ''}
         <span class="wrap-price"><span class="tile-rupee">₹</span>${item.price}</span>
       </div>
