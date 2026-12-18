@@ -4,9 +4,9 @@
     "title": "Panini Range",
     "image": "panini-hero",
     "stats": [
-      { "value": "15–19g", "label": "protein" },
-      { "value": "395–500", "label": "kcal" },
-      { "value": "5–7g",   "label": "fibre" }
+      { "value": "15–26g", "label": "protein" },
+      { "value": "395–550", "label": "kcal" },
+      { "value": "5–7.5g", "label": "fibre" }
     ]
   },
   "sections": {
@@ -15,9 +15,9 @@
       "heading": "Wraps",
       "image": "bbq-plate",
       "stats": [
-        { "value": "19–23g", "label": "protein" },
-        { "value": "515–540", "label": "kcal" },
-        { "value": "6–10g",  "label": "fibre" }
+        { "value": "19–31g", "label": "protein" },
+        { "value": "515–595", "label": "kcal" },
+        { "value": "6–13g",  "label": "fibre" }
       ]
     }
   },
