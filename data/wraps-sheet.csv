@@ -5,7 +5,7 @@ id,section,name,description,price,kcal,protein,fibre,tags,badge,image
 3,panini,Plant Protein Panini,"Soya kebab, cheese, assorted veggies, hydroponic lettuce, tandoori dip",349,,,,High Protein,,
 4,toast,Avo Feta Toast,"Sourdough, guacamole, feta cheese, cherry tomato, seed mix, pomegranate",329,325,8,7,,,avo-feta-toast
 5,toast,Earthy Hummus Toast,"Sourdough, hummus, Parmesan cheese, saute mushroom, olives, parsley",329,345,15,7,,,earthy-hummus-toast
-10,wrap,Mediterranean Paneer Wrap,"Beetroot tortilla, herbed paneer, hummus, cheese, couscous, carrot, bell pepper, red cabbage, pickled onion, beetroot, tahini dressing",349,,,,"High Protein,High Fibre",NEW,
+10,wrap,Mediterranean Paneer Wrap,"Beetroot tortilla, herbed paneer, hummus, cheese, couscous, carrot, bell pepper, red cabbage, pickled onion, beetroot, tahini dressing",349,,,,High Protein,NEW,
 11,wrap,Tandoori Tofu Bhurji Wrap,"Beetroot tortilla, tandoori tofu bhurji, cheese, onion, cucumber, tomato, pickled onion, hydroponic lettuce, tandoori dip",349,,,,High Protein,NEW,
 6,wrap,BBQ Protein Wrap,"Beetroot tortilla, tandoori paneer, cheese, assorted veggies, hydroponic lettuce, peri peri dip",349,,,,High Protein,,
 7,wrap,Plant Protein Soya Wrap,"Beetroot tortilla, soya kebab, cheese, vegetables, hydroponic lettuce, tandoori dip",349,,,,,,
