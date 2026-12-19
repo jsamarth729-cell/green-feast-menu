@@ -24,3 +24,31 @@ Screen 2/
 # (leading slash) — an unanchored "Screen3/" also matched images/screen3/ on
 # Windows' case-insensitive filesystem, since the names differ only by a space.
 /Screen3/
+
+# Word documents and Office lock files. The menu lives in the Google Sheet and
+# in data/*-sheet.csv; these .docx are the owner's own working copies, opened
+# and edited outside the repo. "~$..." files are Word's lock files and exist
+# only while a document is open.
+*.docx
+~$*
+
+# Verification screenshots. Written by Playwright during a build and re-created
+# whenever a check runs again — never a source of truth.
+baseline-screenshots/
+
+# Plan drafts that were never committed. The planning workflow treats a plan as
+# disposable once executed, so these stay local. Plans the repo does track
+# (SCREEN1-OFFERS-SLIDE-PLAN.md, SCREEN2-DESSERT-PANEL-PLAN.md and the others
+# CLAUDE.md's file map cites) are unaffected — .gitignore never untracks a file
+# that is already committed. Listed individually rather than as "*-PLAN.md" so
+# a future plan meant for the repo is not silently hidden.
+/CHANGE-PLAN.md
+/PHASE2-BUILD-PLAN.md
+/PHASE2-MENU-AUDIT.md
+/PHASE2-REVISIONS-PLAN.md
+/PHASE2-REVISIONS-2-PLAN.md
+/PHASE2-REVISIONS-3-PLAN.md
+/SCREEN1-NEW-RANGE-PANEL-PLAN.md
+/SCREEN1-SIGNATURE-BOWL-PLAN.md
+/SCREEN2-NEW-ITEMS-PLAN.md
+/SCREEN3-COFFEE-TEA-PLAN.md
